@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Scrollbar — dark */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+  }
+
+  /* Remove default outline, add custom */
+  *:focus-visible {
+    @apply outline-none ring-1 ring-neutral-400 dark:ring-neutral-500 ring-offset-0;
+  }
+}
+
+/* ── Utility classes ────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-data {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .panel {
+    @apply bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800;
+  }
+
+  .panel-raised {
+    @apply bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700;
+  }
+
+  /* Dense table rows */
+  .table-row-hover {
+    @apply hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors duration-100;
+  }
+}
+
+/* ── Chart overrides ────────────────────────────────────────────────────────── */
+.recharts-wrapper {
+  font-family: var(--font-mono), ui-monospace, monospace !important;
+  font-size: 11px !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+}
+
+.recharts-legend-item-text {
+  font-size: 11px !important;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
